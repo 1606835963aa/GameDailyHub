@@ -1,0 +1,35 @@
+# 运行器与接入配置模板（复制为 config/local.yaml 后填入个人实际地址与凭据）
+# 注意：config/local.yaml 已加入 .gitignore，禁止提交进 Git
+
+hub:
+  host: "127.0.0.1"
+  port: 18100
+  # PC 端自动执行前，要求键鼠至少空闲多少秒（防打扰）
+  idle_guard_seconds: 120
+
+runners:
+  delta_force_nas:
+    enabled: true
+    # 绿联 DH4300 Plus 上 MaaDeltaForce-NAS 的局域网地址
+    base_url: "http://192.168.x.x:18080"
+    password: ""
+    # 每日免打扰时段（自己打游戏的时间，绝不顶号）
+    dnd_windows:
+      - "20:00-23:59"
+
+  maa_petit:
+    enabled: true
+    root_dir: "Z:/GameDailyHub/runners/MaaPetit"
+    exe_path: "Z:/GameDailyHub/runners/MaaPetit/MaaPetit.exe"
+    web_url: "http://127.0.0.1:12701"
+    # 默认每日执行页签名称
+    daily_instance: "日常领奖"
+
+  zzz_onedragon:
+    enabled: true
+    root_dir: "Z:/GameDailyHub/runners/ZenlessZoneZero-OneDragon"
+    launcher_path: "Z:/GameDailyHub/runners/ZenlessZoneZero-OneDragon/OneDragon-RuntimeLauncher.exe"
+
+notifications:
+  # 可选：飞书 / 钉钉 / Bark / Server酱 Webhook URL
+  webhook_url: ""

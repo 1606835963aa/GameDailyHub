@@ -1,0 +1,35 @@
+# 临时文件与本地缓存
+tmp/
+.tmp/
+*.tmp
+*.log
+
+# 第三方大型游戏自动化运行包（二进制/AI模型/登录态，禁止入库）
+runners/
+external/
+
+# 敏感凭据与个人私有配置（米游社 Cookie、NAS 密码、Webhook 等）
+.env
+.env.*
+!.env.example
+secrets/
+data/private/
+config/local.yaml
+
+# Python / Node 运行环境与产物
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+dist/
+build/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
