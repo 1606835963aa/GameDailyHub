@@ -52,12 +52,12 @@ def main() -> int:
 
     url = f"http://{host}:{port}/"
     window = webview.create_window(
-        title="Game Daily Hub · 游戏日常自动化总控中心",
+        title="次元总控 · Dimension Daily Hub",
         url=url,
-        width=1360,
-        height=860,
-        min_size=(1060, 680),
-        background_color="#0D1218",
+        width=1380,
+        height=880,
+        min_size=(1080, 700),
+        background_color="#0B0D14",
     )
 
     icon_path = Path(__file__).resolve().parent / "ui" / "app.ico"

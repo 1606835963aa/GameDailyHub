@@ -1,353 +1,476 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="modern">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Daily Hub · 游戏日常总控中心</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='28' fill='%23042f2e'%3EGH%3C/text%3E%3C/svg%3E" />
+  <title>次元总控 · Dimension Daily Hub</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
   <link rel="stylesheet" href="/assets/tokens.css" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Left Navigation Sidebar -->
+    <!-- LEVEL-1 SIDEBAR: Strictly grouped, calm, zero box-clutter -->
     <aside class="sidebar">
-      <div class="brand-block">
-        <div class="brand-mark">GH</div>
+      <div class="brand-head">
+        <img class="brand-logo" src="/assets/logo.png" alt="次元总控" />
         <div>
-          <div class="brand-title">Game Daily Hub</div>
-          <div class="brand-sub">多游戏自动化总控桌面端</div>
+          <div class="brand-name">次元总控</div>
+          <div class="brand-tag">the daily hub</div>
         </div>
       </div>
 
-      <nav class="nav-list" aria-label="主导航">
-        <button class="nav-btn active" data-view="overview">
-          <span class="nav-left"><span>总览仪表盘</span></span>
-          <span class="nav-dot ok" id="dot-overview"></span>
-        </button>
-        <button class="nav-btn" data-view="delta">
-          <span class="nav-left"><span>三角洲行动 · NAS</span></span>
-          <span class="nav-dot" id="dot-delta"></span>
-        </button>
-        <button class="nav-btn" data-view="petit">
-          <span class="nav-left"><span>星布谷地 · 日历菜市</span></span>
-          <span class="nav-dot" id="dot-petit"></span>
-        </button>
-        <button class="nav-btn" data-view="zzz">
-          <span class="nav-left"><span>绝区零 · 养成规划</span></span>
-          <span class="nav-dot" id="dot-zzz"></span>
-        </button>
-        <button class="nav-btn" data-view="schedule">
-          <span class="nav-left"><span>定时接管与设置</span></span>
-          <span class="nav-dot" id="dot-schedule"></span>
-        </button>
-      </nav>
+      <div class="nav-scroll">
+        <!-- Top Index -->
+        <div class="nav-group">
+          <button class="nav-item active" data-page="overview">
+            <span class="nav-item-left">
+              <span class="nav-num">00</span>
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+              <span>总览索引</span>
+            </span>
+            <span class="status-dot ok" id="dot-overview"></span>
+          </button>
+        </div>
 
-      <div class="sidebar-footer">
-        <div class="footer-row">
-          <span>PC 执行锁</span>
-          <span class="mono" id="sb-lock">空闲</span>
+        <!-- Group I: Games -->
+        <div class="nav-group">
+          <div class="nav-group-label">
+            <span class="lbl-zh">托管游戏</span>
+            <span class="lbl-en">I. Games</span>
+          </div>
+          <button class="nav-item" data-page="delta">
+            <span class="nav-item-left">
+              <span class="nav-num">01</span>
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 20 2 20"/><circle cx="12" cy="14" r="2"/></svg>
+              <span>三角洲行动</span>
+            </span>
+            <span class="status-dot" id="dot-delta"></span>
+          </button>
+          <button class="nav-item" data-page="petit">
+            <span class="nav-item-left">
+              <span class="nav-num">02</span>
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-3 7-7 7-12a7 7 0 0 0-14 0c0 5 3 9 7 12Z"/><path d="M12 10v5"/></svg>
+              <span>星布谷地</span>
+            </span>
+            <span class="status-dot" id="dot-petit"></span>
+          </button>
+          <button class="nav-item" data-page="zzz">
+            <span class="nav-item-left">
+              <span class="nav-num">03</span>
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>绝区零</span>
+            </span>
+            <span class="status-dot" id="dot-zzz"></span>
+          </button>
         </div>
-        <div class="footer-row">
-          <span>下次定时接管</span>
-          <span class="mono" id="sb-next-sched">未开启</span>
+
+        <!-- Group II: Automation -->
+        <div class="nav-group">
+          <div class="nav-group-label">
+            <span class="lbl-zh">自动化调度</span>
+            <span class="lbl-en">II. Automation</span>
+          </div>
+          <button class="nav-item" data-page="automation">
+            <span class="nav-item-left">
+              <span class="nav-num">04</span>
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              <span>定时接管与日志</span>
+            </span>
+            <span class="status-dot" id="dot-schedule"></span>
+          </button>
         </div>
-        <div class="footer-row">
-          <span>同步时间</span>
-          <span class="mono" id="sb-clock">--:--:--</span>
+      </div>
+
+      <!-- Quiet Anchored Footer -->
+      <div class="sidebar-foot">
+        <button class="nav-item" data-page="settings">
+          <span class="nav-item-left">
+            <span class="nav-num">*</span>
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>外观与偏好设置</span>
+          </span>
+        </button>
+
+        <div class="sidebar-meta">
+          <span id="sb-skin-label">现代星海</span>
+          <div class="quick-skins" role="radiogroup" aria-label="快捷切换皮肤">
+            <button class="skin-dot-btn sd-modern active" data-set-skin="modern" title="现代星海"></button>
+            <button class="skin-dot-btn sd-apple" data-set-skin="apple" title="液态苹果"></button>
+            <button class="skin-dot-btn sd-cecilia" data-set-skin="cecilia" title="塞西莉亚纸韵"></button>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="topbar">
-        <div class="page-heading">
-          <h1 class="page-title" id="topbar-title">总览仪表盘</h1>
-          <p class="page-desc" id="topbar-desc">三款游戏实时状态聚合 · 定时或一键将电脑交给总控按顺序清日常</p>
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- Slim Quiet Utility Bar -->
+      <header class="utility-bar">
+        <div class="crumb">
+          <span id="crumb-date">Thursday, December 10</span>
+          <span>/</span>
+          <strong id="crumb-page">总览索引</strong>
         </div>
-        <div class="topbar-actions">
-          <span class="badge badge-neutral" id="topbar-lock-badge">● PC 空闲</span>
-          <button class="btn btn-secondary" id="btn-refresh-all">刷新状态</button>
-          <button class="btn btn-primary" id="btn-run-now">一键顺序开肝 PC 日常</button>
+        <div class="utility-right">
+          <span class="clock-pill mono" id="sb-clock">--:--:--</span>
+          <span class="badge b-ok" id="topbar-lock-badge"><span class="dot-live pulse"></span>PC 空闲</span>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-all" title="刷新全部状态">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>刷新</span>
+          </button>
         </div>
       </header>
 
-      <main class="content-scroll">
-        <!-- VIEW 1: OVERVIEW -->
-        <section class="view-panel active" id="view-overview">
-          <div class="grid-3">
-            <!-- Delta Force Summary Card -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">NAS 7×24 云端收菜</div>
-                  <h2 class="card-title">三角洲行动</h2>
-                </div>
-                <span class="badge badge-neutral" id="ov-delta-badge">检查中</span>
-              </div>
-              <div>
-                <div class="kpi-value" id="ov-delta-wake">--:--:--</div>
-                <div class="kpi-sub" id="ov-delta-note">正在连接绿联 NAS...</div>
-              </div>
-              <div class="bench-grid" id="ov-delta-benches"></div>
-              <div style="display:flex; gap:8px; margin-top:auto;">
-                <button class="btn btn-secondary btn-sm" id="ov-delta-pause-btn">暂停防顶号</button>
-                <button class="btn btn-ghost btn-sm" data-jump="delta">打开完整 NAS 面板 →</button>
-              </div>
-            </article>
-
-            <!-- Petit Planet Summary Card -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">PC 本地 · MaaPetit</div>
-                  <h2 class="card-title">星布谷地</h2>
-                </div>
-                <span class="badge badge-neutral" id="ov-petit-badge">检查中</span>
-              </div>
-              <div>
-                <div class="kpi-value" id="ov-petit-market">--:--</div>
-                <div class="kpi-sub" id="ov-petit-note">距离下次格连菜市刷价</div>
-              </div>
-              <div class="bench-grid">
-                <div class="bench-item">
-                  <span class="bench-name">06:00 日切</span>
-                  <span class="bench-time" id="ov-petit-reset">--:--</span>
-                </div>
-                <div class="bench-item">
-                  <span class="bench-name">进行中活动</span>
-                  <span class="bench-time" id="ov-petit-events">0 项</span>
-                </div>
-                <div class="bench-item">
-                  <span class="bench-name">今日菜市预估</span>
-                  <span class="bench-time" id="ov-petit-rev">0</span>
-                </div>
-                <div class="bench-item">
-                  <span class="bench-name">串门多赚</span>
-                  <span class="bench-time" id="ov-petit-extra">+0</span>
-                </div>
-              </div>
-              <div style="display:flex; gap:8px; margin-top:auto;">
-                <button class="btn btn-secondary btn-sm" id="ov-launch-petit">拉起 MaaPetit</button>
-                <button class="btn btn-ghost btn-sm" data-jump="petit">日历与菜价 →</button>
-              </div>
-            </article>
-
-            <!-- ZZZ Summary Card -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">PC 本地 · OneDragon</div>
-                  <h2 class="card-title">绝区零</h2>
-                </div>
-                <span class="badge badge-neutral" id="ov-zzz-badge">检查中</span>
-              </div>
-              <div>
-                <div class="kpi-value" id="ov-zzz-progress">0%</div>
-                <div class="kpi-sub" id="ov-zzz-char">当前主养角色加载中...</div>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="ov-zzz-bar" style="width:0%"></div>
-              </div>
-              <div class="kpi-sub" id="ov-zzz-rec" style="font-size:12px;">-</div>
-              <div style="display:flex; gap:8px; margin-top:auto;">
-                <button class="btn btn-secondary btn-sm" id="ov-launch-zzz">拉起一条龙</button>
-                <button class="btn btn-ghost btn-sm" data-jump="zzz">养成与驱动盘 →</button>
-              </div>
-            </article>
-          </div>
-
-          <!-- Manual 3-min Checklist & Serial Control -->
-          <div class="grid-2">
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">自动化之外只需关注</div>
-                  <h2 class="card-title">今日 3 分钟人工速清清单</h2>
-                </div>
-              </div>
-              <div class="todo-list" id="ov-todos"></div>
-            </article>
-
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">固定接管 & 串行调度</div>
-                  <h2 class="card-title">本机 PC 接管状态</h2>
-                </div>
-                <button class="btn btn-danger-soft btn-sm" id="ov-stop-btn" style="display:none;">中止当前队列</button>
-              </div>
-              <div class="todo-list">
-                <div class="todo-item"><strong>上次触发：</strong><span id="ov-sched-last">尚未执行</span></div>
-                <div class="todo-item"><strong>执行结果：</strong><span id="ov-sched-result">-</span></div>
-                <div class="todo-item"><strong>定时接管：</strong><span id="ov-sched-next">未开启</span></div>
-              </div>
-              <div style="display:flex; justify-content:flex-end;">
-                <button class="btn btn-ghost btn-sm" data-jump="schedule">配置定时接管时间与顺序 →</button>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- VIEW 2: DELTA FORCE NAS -->
-        <section class="view-panel" id="view-delta">
-          <article class="card" style="padding:16px 20px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="badge badge-neutral" id="df-account-badge">状态未知</span>
-                <span class="kpi-sub" id="df-status-text">等待连接 NAS...</span>
-                <span class="badge badge-info mono" id="df-mem-badge">MEM -- MB</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <button class="btn btn-secondary btn-sm" id="df-btn-run-once">立即收一次</button>
-                <button class="btn btn-primary btn-sm" id="df-btn-toggle-pause">暂停防顶号</button>
-                <button class="btn btn-ghost btn-sm" id="df-btn-reload-frame">刷新内嵌面板</button>
+      <main class="canvas-scroll">
+        <!-- ================================================================
+             PAGE 00: OVERVIEW INDEX
+             ================================================================ -->
+        <section class="page active" id="page-overview">
+          <div class="ov-hero">
+            <div>
+              <h1 class="ov-hero-title" id="hero-greet-text">中午好，今天想<span class="accent-word">统筹</span>哪一款？</h1>
+              <p class="ov-hero-sub" id="hero-summary-line">3 款游戏已接入 · NAS 云端收菜独立护航，固定时间或一键将本机交给总控按顺序清日常。</p>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:18px;">
+                <button class="btn btn-primary btn-lg" id="btn-run-now">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>一键顺序开肝 PC 日常</span>
+                </button>
+                <button class="btn btn-danger btn-sm" id="ov-stop-btn" style="display:none;">中止当前队列</button>
+                <button class="btn btn-secondary" data-jump="automation">定时接管设置</button>
               </div>
             </div>
-          </article>
+            <div class="ov-hero-right">
+              <img class="ov-hero-seal" src="/assets/logo.png" alt="次元总控徽章" />
+            </div>
+          </div>
 
-          <div class="nas-frame-wrap" id="df-frame-container">
-            <iframe class="nas-frame" id="df-iframe" title="MaaDeltaForce NAS 控制台"></iframe>
+          <!-- Cecilia Editorial Ribbon -->
+          <div class="editorial-marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <em>Delta Force</em><span>特勤处收菜</span><span class="marquee-dot"></span>
+              <em>Petit Planet</em><span>星布谷地菜市</span><span class="marquee-dot"></span>
+              <em>Zenless Zone Zero</em><span>绝区零养成</span><span class="marquee-dot"></span>
+              <em>Serial Lock</em><span>定时接管</span><span class="marquee-dot"></span>
+              <em>Dimension Hub</em><span>次元总控</span><span class="marquee-dot"></span>
+              <em>Delta Force</em><span>特勤处收菜</span><span class="marquee-dot"></span>
+              <em>Petit Planet</em><span>星布谷地菜市</span><span class="marquee-dot"></span>
+              <em>Zenless Zone Zero</em><span>绝区零养成</span><span class="marquee-dot"></span>
+              <em>Serial Lock</em><span>定时接管</span><span class="marquee-dot"></span>
+              <em>Dimension Hub</em><span>次元总控</span><span class="marquee-dot"></span>
+            </div>
+          </div>
+
+          <!-- Clean Ordered 3-Game Index List -->
+          <div>
+            <div class="sec-head">
+              <h2 class="sec-title">全部托管游戏 <span class="en">The Index</span></h2>
+              <span class="panel-note">点击任意一行进入对应游戏详情页</span>
+            </div>
+
+            <div class="game-index-list">
+              <!-- Row 01: Delta Force -->
+              <div class="game-row" data-jump="delta">
+                <span class="row-idx">01</span>
+                <div class="row-name-wrap">
+                  <span class="row-name">三角洲行动</span>
+                  <span class="row-sub">NAS 7×24 特勤处收菜</span>
+                </div>
+                <div class="row-metric">
+                  <span class="row-kpi" id="ov-delta-wake">--:--:--</span>
+                  <span class="row-detail" id="ov-delta-note">正在连接绿联 NAS...</span>
+                </div>
+                <div><span class="badge b-muted" id="ov-delta-badge">检查中</span></div>
+                <div class="row-actions">
+                  <button class="btn btn-secondary btn-sm" id="ov-delta-pause-btn">暂停防顶号</button>
+                </div>
+                <span class="row-arrow">→</span>
+              </div>
+
+              <!-- Row 02: Petit Planet -->
+              <div class="game-row" data-jump="petit">
+                <span class="row-idx">02</span>
+                <div class="row-name-wrap">
+                  <span class="row-name">星布谷地</span>
+                  <span class="row-sub">MaaPetit 日常 · 菜市 · 日历</span>
+                </div>
+                <div class="row-metric">
+                  <span class="row-kpi" id="ov-petit-market">--:--:--</span>
+                  <span class="row-detail" id="ov-petit-note">距离下次格连菜市刷价</span>
+                </div>
+                <div><span class="badge b-muted" id="ov-petit-badge">检查中</span></div>
+                <div class="row-actions">
+                  <button class="btn btn-secondary btn-sm" id="ov-launch-petit">拉起 MaaPetit</button>
+                </div>
+                <span class="row-arrow">→</span>
+              </div>
+
+              <!-- Row 03: ZZZ -->
+              <div class="game-row" data-jump="zzz">
+                <span class="row-idx">03</span>
+                <div class="row-name-wrap">
+                  <span class="row-name">绝区零</span>
+                  <span class="row-sub">OneDragon · 角色养成规划</span>
+                </div>
+                <div class="row-metric">
+                  <span class="row-kpi" id="ov-zzz-kpi">0%</span>
+                  <span class="row-detail" id="ov-zzz-rec">加载养成计划中...</span>
+                </div>
+                <div><span class="badge b-muted" id="ov-zzz-badge">检查中</span></div>
+                <div class="row-actions">
+                  <button class="btn btn-secondary btn-sm" id="ov-launch-zzz">拉起一条龙</button>
+                </div>
+                <span class="row-arrow">→</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Bottom 2-Col: Today's 3-Min Manual Checklist + PC Schedule Summary -->
+          <div class="split-2">
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">今日 3 分钟人工速清清单</h3>
+                <span class="panel-note" id="ov-todo-count">0 项</span>
+              </div>
+              <div class="kv-list" id="ov-todos"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">PC 定时接管摘要</h3>
+                <button class="btn btn-ghost btn-sm" data-jump="automation">配置 →</button>
+              </div>
+              <div class="kv-list">
+                <div class="kv-row"><span class="kv-k">下次定时唤醒</span><span class="kv-v mono" id="ov-sched-next">未开启</span></div>
+                <div class="kv-row"><span class="kv-k">上次接管时间</span><span class="kv-v mono" id="ov-sched-last">尚未执行</span></div>
+                <div class="kv-row"><span class="kv-k">上次执行结果</span><span class="kv-v" id="ov-sched-result">-</span></div>
+              </div>
+            </article>
           </div>
         </section>
 
-        <!-- VIEW 3: PETIT PLANET -->
-        <section class="view-panel" id="view-petit">
-          <div class="grid-petit-top">
-            <!-- Activity Calendar -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">长期规划 & 活动截止提醒</div>
-                  <h2 class="card-title">星布谷地 · 活动日历</h2>
-                </div>
+        <!-- ================================================================
+             PAGE 01: DELTA FORCE (Level-2 Tabs: 概览 | 完整 NAS 控制台)
+             ================================================================ -->
+        <section class="page" id="page-delta">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">No. 01 — Delta Force NAS</div>
+              <h1 class="page-h1">三角洲行动</h1>
+              <p class="page-sub" id="df-status-text">7×24 绿联 NAS 特勤处自动收菜 · 局域网实时联通</p>
+            </div>
+            <div class="page-head-actions">
+              <span class="badge b-muted" id="df-account-badge">状态未知</span>
+              <button class="btn btn-secondary btn-sm" id="df-btn-run-once">立即收一次</button>
+              <button class="btn btn-primary btn-sm" id="df-btn-toggle-pause">暂停防顶号</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-subtab-group="delta">
+            <button class="subtab-btn active" data-subtab="delta-overview">制造台与状态概览</button>
+            <button class="subtab-btn" data-subtab="delta-console">完整 NAS 控制台（内嵌）</button>
+          </div>
+
+          <div class="subpanel active" id="sub-delta-overview">
+            <div class="grid-4" id="df-benches-grid"></div>
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">NAS 节点运行遥测</h3>
+                <span class="badge b-info mono" id="df-mem-badge">MEM -- MB</span>
+              </div>
+              <div class="kv-list">
+                <div class="kv-row"><span class="kv-k">控制台地址</span><span class="kv-v mono" id="df-url-text">-</span></div>
+                <div class="kv-row"><span class="kv-k">上次收菜时间</span><span class="kv-v mono" id="df-last-run">-</span></div>
+                <div class="kv-row"><span class="kv-k">上次执行结果</span><span class="kv-v" id="df-last-res">-</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="subpanel" id="sub-delta-console">
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-secondary btn-sm" id="df-btn-reload-frame">刷新内嵌控制台</button>
+            </div>
+            <div class="nas-frame-box" id="df-frame-container">
+              <iframe class="nas-frame" id="df-iframe" title="MaaDeltaForce NAS 控制台"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 02: PETIT PLANET (Level-2 Tabs: 日切与运行 | 活动日历 | 格连菜市)
+             ================================================================ -->
+        <section class="page" id="page-petit">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">No. 02 — Petit Planet</div>
+              <h1 class="page-h1">星布谷地</h1>
+              <p class="page-sub">每日 06:00 日切与 12:00 / 20:00 格连菜市刷价 · 联动本地 MaaPetit</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn btn-secondary btn-sm" id="petit-launch-btn">拉起 MaaPetit</button>
+              <button class="btn btn-primary btn-sm" id="petit-save-btn">保存修改</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-subtab-group="petit">
+            <button class="subtab-btn active" data-subtab="petit-overview">日切与运行器</button>
+            <button class="subtab-btn" data-subtab="petit-calendar">活动日历</button>
+            <button class="subtab-btn" data-subtab="petit-market">格连菜市测算</button>
+          </div>
+
+          <div class="subpanel active" id="sub-petit-overview">
+            <div class="grid-3" id="petit-kpi-strip"></div>
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">已加载的 MaaPetit 任务页签</h3>
+                <span class="panel-note" id="petit-runner-ver">-</span>
+              </div>
+              <div class="kv-list" id="petit-instances-list"></div>
+            </article>
+          </div>
+
+          <div class="subpanel" id="sub-petit-calendar">
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">长期规划与活动截止日历</h3>
                 <button class="btn btn-secondary btn-sm" id="petit-add-evt">+ 新增活动</button>
               </div>
               <div class="table-wrap">
-                <table class="compact-table">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width:38px;">完成</th>
+                      <th style="width:48px;">完成</th>
                       <th>活动 / 规划名称</th>
-                      <th style="width:134px;">截止日期</th>
-                      <th style="width:42px;">操作</th>
+                      <th style="width:160px;">截止日期</th>
+                      <th style="width:56px;">操作</th>
                     </tr>
                   </thead>
                   <tbody id="petit-events-tbody"></tbody>
                 </table>
               </div>
             </article>
+          </div>
 
-            <!-- MaaPetit Runner Card -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">本地运行器状态</div>
-                  <h2 class="card-title">MaaPetit 配置页签</h2>
-                </div>
-                <button class="btn btn-secondary btn-sm" id="petit-launch-btn">拉起 MaaPetit</button>
+          <div class="subpanel" id="sub-petit-market">
+            <div class="grid-3">
+              <div class="stat-tile">
+                <span class="stat-label">今日剩余收购配额</span>
+                <span class="stat-val" id="petit-rem-quota">200</span>
+                <span class="stat-sub">每日上限 200 份</span>
               </div>
-              <div class="bench-grid" id="petit-timers-box"></div>
-              <div class="section-label" style="margin-top:4px;">已加载的本地任务页签</div>
-              <div class="todo-list" id="petit-instances-list"></div>
+              <div class="stat-tile">
+                <span class="stat-label">最优方案预估总收益</span>
+                <span class="stat-val" id="petit-total-rev">0</span>
+                <span class="stat-sub">自动按最高单价分配配额</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">好友串门额外多赚</span>
+                <span class="stat-val" style="color:var(--ok);" id="petit-extra-rev">+0</span>
+                <span class="stat-sub">对比全部在本星出售</span>
+              </div>
+            </div>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div style="display:flex; gap:14px; align-items:center;">
+                  <div class="field" style="width:120px;"><label>今日已售</label><input class="input mono" type="number" min="0" max="1000" id="petit-sold-today" /></div>
+                  <div class="field" style="width:120px;"><label>收购上限</label><input class="input mono" type="number" min="1" max="1000" id="petit-sell-limit" /></div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="petit-add-crop">+ 添加作物</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>作物名称</th>
+                      <th style="text-align:right;">基础价</th>
+                      <th style="text-align:right;">库存</th>
+                      <th style="text-align:right;">本星倍率</th>
+                      <th style="text-align:right;">好友最高倍率</th>
+                      <th>当期</th>
+                      <th>推荐出货策略</th>
+                      <th style="text-align:right;">预计收益</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="petit-crops-tbody"></tbody>
+                </table>
+              </div>
             </article>
           </div>
-
-          <!-- Market Price Calculator -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-eyebrow">每日 12:00 / 20:00 独立刷新 · 上限 200 份</div>
-                <h2 class="card-title">格连菜市 · 今日菜价与串门收益测算</h2>
-              </div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <button class="btn btn-secondary btn-sm" id="petit-add-crop">+ 添加作物</button>
-                <button class="btn btn-primary btn-sm" id="petit-save-btn">保存菜市与日历</button>
-              </div>
-            </div>
-
-            <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
-              <div class="field" style="width:150px;">
-                <label>今日已售数量</label>
-                <input class="input mono" type="number" min="0" max="1000" id="petit-sold-today" />
-              </div>
-              <div class="field" style="width:150px;">
-                <label>每日收购上限</label>
-                <input class="input mono" type="number" min="1" max="1000" id="petit-sell-limit" />
-              </div>
-              <div style="margin-left:auto; display:flex; gap:16px; align-items:baseline;">
-                <div>
-                  <div class="card-eyebrow">最优方案预估总收益</div>
-                  <div class="kpi-value" id="petit-total-rev">0</div>
-                </div>
-                <div>
-                  <div class="card-eyebrow">好友串门额外多赚</div>
-                  <div class="kpi-value" style="color:var(--success);" id="petit-extra-rev">+0</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>作物名称</th>
-                    <th>基础价</th>
-                    <th>库存</th>
-                    <th>本星倍率</th>
-                    <th>好友最高倍率</th>
-                    <th>当期</th>
-                    <th>推荐出货策略</th>
-                    <th>预计收益</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="petit-crops-tbody"></tbody>
-              </table>
-            </div>
-          </article>
         </section>
 
-        <!-- VIEW 4: ZZZ CHARACTER PLANNER -->
-        <section class="view-panel" id="view-zzz">
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-eyebrow">每日体力分配建议</div>
-                <h2 class="card-title" id="zzz-rec-title">绝区零 · 养成规划</h2>
-              </div>
-              <div style="display:flex; gap:8px;">
-                <button class="btn btn-secondary btn-sm" id="zzz-launch-btn">拉起 OneDragon</button>
-                <button class="btn btn-secondary btn-sm" id="zzz-add-char">+ 新增角色计划</button>
-                <button class="btn btn-primary btn-sm" id="zzz-save-btn">保存养成计划</button>
-              </div>
+        <!-- ================================================================
+             PAGE 03: ZZZ (Level-2 Tabs: 养成总览 | 升级材料 | 驱动盘 1-6 号位)
+             ================================================================ -->
+        <section class="page" id="page-zzz">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">No. 03 — Zenless Zone Zero</div>
+              <h1 class="page-h1">绝区零</h1>
+              <p class="page-sub" id="zzz-rec-title">追踪角色升级材料与驱动盘进度，自动规划每日 240 体力去向</p>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div id="zzz-char-tabs" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-              <span class="badge badge-info" id="zzz-runner-hint">OneDragon 检查中</span>
+            <div class="page-head-actions">
+              <button class="btn btn-secondary btn-sm" id="zzz-launch-btn">拉起一条龙</button>
+              <button class="btn btn-secondary btn-sm" id="zzz-add-char">+ 新增角色</button>
+              <button class="btn btn-primary btn-sm" id="zzz-save-btn">保存养成计划</button>
             </div>
-          </article>
-
-          <div id="zzz-editor-body" style="display:flex; flex-direction:column; gap:20px;"></div>
-        </section>
-
-        <!-- VIEW 5: SCHEDULE & SETTINGS -->
-        <section class="view-panel" id="view-schedule">
-          <div class="banner">
-            <span><strong>接管提醒：</strong>PC 端视觉自动化需要前台桌面画面，开启定时接管时请关闭 Windows 自动锁屏与自动息屏，或仅在电脑解锁状态下使用。</span>
-            <button class="btn btn-primary btn-sm" id="sched-save-btn">保存定时与连接设置</button>
           </div>
 
-          <div class="grid-2">
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">固定时间将电脑交给总控</div>
-                  <h2 class="card-title">定时接管窗口设置</h2>
-                </div>
-              </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:-8px;">
+            <div id="zzz-char-tabs" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+            <span class="badge b-info" id="zzz-runner-hint">OneDragon 检查中</span>
+          </div>
 
+          <div class="subtabs" data-subtab-group="zzz">
+            <button class="subtab-btn active" data-subtab="zzz-overview">养成目标与体力</button>
+            <button class="subtab-btn" data-subtab="zzz-materials">升级材料进度</button>
+            <button class="subtab-btn" data-subtab="zzz-discs">驱动盘 1–6 号位</button>
+          </div>
+
+          <div class="subpanel active" id="sub-zzz-overview"></div>
+          <div class="subpanel" id="sub-zzz-materials"></div>
+          <div class="subpanel" id="sub-zzz-discs"></div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 04: AUTOMATION (Level-2 Tabs: 定时接管 | 执行日志)
+             ================================================================ -->
+        <section class="page" id="page-automation">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">No. 04 — Serial Scheduler</div>
+              <h1 class="page-h1">定时接管与日志</h1>
+              <p class="page-sub">固定时间将电脑交给总控按顺序清日常，绝不并发抢占前台窗口</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn btn-primary btn-sm" id="sched-save-btn">保存定时计划</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-subtab-group="automation">
+            <button class="subtab-btn active" data-subtab="auto-schedule">定时接管窗口</button>
+            <button class="subtab-btn" data-subtab="auto-logs">调度执行日志</button>
+          </div>
+
+          <div class="subpanel active" id="sub-auto-schedule">
+            <div class="notice-bar">
+              <span><strong>接管须知：</strong>PC 端视觉自动化依赖前台桌面画面，开启定时接管时请关闭 Windows 自动锁屏与自动息屏。</span>
+            </div>
+
+            <article class="panel">
+              <div class="panel-head"><h3 class="panel-title">PC 串行接管流水线</h3></div>
+              <div class="pipeline-row">
+                <div class="pipe-step" id="pipe-zzz"><span class="status-dot ok"></span>1. 《绝区零》OneDragon</div>
+                <span style="color:var(--text-3);">→</span>
+                <div class="pipe-step" id="pipe-petit"><span class="status-dot ok"></span>2. 《星布谷地》MaaPetit</div>
+                <span style="color:var(--text-3);">→</span>
+                <div class="pipe-step" id="pipe-post"><span class="status-dot"></span><span id="pipe-post-label">保持桌面</span></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><h3 class="panel-title">定时参数配置</h3></div>
               <div class="grid-2">
                 <div class="field">
                   <label>启用每日定时接管</label>
@@ -357,7 +480,7 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>每日固定接管时间（24小时制）</label>
+                  <label>每日固定接管时间（24 小时制）</label>
                   <input class="input mono" type="time" id="sched-time" value="07:30" />
                 </div>
                 <div class="field">
@@ -373,30 +496,106 @@
                   </select>
                 </div>
               </div>
-
               <div class="field">
-                <label>PC 串行执行队列（按顺序逐一运行，绝不抢前台）</label>
-                <div style="display:flex; gap:16px; padding-top:4px;">
-                  <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-primary);">
-                    <input type="checkbox" id="q-zzz" checked /> 1. 《绝区零》OneDragon
-                  </label>
-                  <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-primary);">
-                    <input type="checkbox" id="q-petit" checked /> 2. 《星布谷地》MaaPetit
-                  </label>
+                <label>参与串行队列的 PC 游戏</label>
+                <div style="display:flex; gap:18px; padding-top:4px;">
+                  <label style="display:flex; align-items:center; gap:6px; font-size:13.5px; color:var(--text-1);"><input type="checkbox" id="q-zzz" checked /> 《绝区零》OneDragon</label>
+                  <label style="display:flex; align-items:center; gap:6px; font-size:13.5px; color:var(--text-1);"><input type="checkbox" id="q-petit" checked /> 《星布谷地》MaaPetit</label>
                 </div>
               </div>
             </article>
+          </div>
 
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-eyebrow">仅存本机 config/local.yaml（不入库）</div>
-                  <h2 class="card-title">运行器与 NAS 连接配置</h2>
-                </div>
+          <div class="subpanel" id="sub-auto-logs">
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">确定性调度器日志流</h3>
+                <button class="btn btn-secondary btn-sm" id="sched-refresh-logs">刷新日志</button>
               </div>
+              <div class="log-box" id="sched-logs"></div>
+            </article>
+          </div>
+        </section>
 
+        <!-- ================================================================
+             PAGE *: PREFERENCES (Level-2 Tabs: 外观皮肤 | 运行器连接)
+             ================================================================ -->
+        <section class="page" id="page-settings">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Preferences — Skins &amp; Connections</div>
+              <h1 class="page-h1">外观与偏好设置</h1>
+              <p class="page-sub">自由切换三套高定皮肤，或调整本机私有运行器与 NAS 连接地址</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn btn-primary btn-sm" id="cfg-save-btn" style="display:none;">保存连接配置</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-subtab-group="settings">
+            <button class="subtab-btn active" data-subtab="set-skins">外观皮肤系统</button>
+            <button class="subtab-btn" data-subtab="set-paths">运行器与 NAS 连接</button>
+          </div>
+
+          <div class="subpanel active" id="sub-set-skins">
+            <div class="skin-gallery">
+              <button class="skin-card active" data-set-skin="modern">
+                <div class="skin-mock sm-modern">
+                  <div style="width:24%;border-radius:6px;background:rgba(114,128,255,0.22);"></div>
+                  <div style="flex:1;border-radius:6px;background:#131722;padding:8px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="height:8px;width:54%;border-radius:4px;background:#7280ff;"></div>
+                    <div style="height:6px;width:82%;border-radius:4px;background:rgba(255,255,255,0.16);"></div>
+                    <div style="height:6px;width:38%;border-radius:4px;background:#f0be4d;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="panel-title">现代星海 · Modern Atelier</div>
+                  <div class="panel-note" style="margin-top:4px;">通用高级现代化深色秩序，呼应星海紫金罗盘星猫 Logo，层次锐利克制。</div>
+                </div>
+              </button>
+
+              <button class="skin-card" data-set-skin="apple">
+                <div class="skin-mock sm-apple">
+                  <div style="width:24%;border-radius:6px;background:rgba(255,255,255,0.75);border:1px solid rgba(15,23,42,0.08);"></div>
+                  <div style="flex:1;border-radius:6px;background:#ffffff;box-shadow:0 2px 8px rgba(15,23,42,0.08);padding:8px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="height:8px;width:50%;border-radius:4px;background:#007aff;"></div>
+                    <div style="height:6px;width:84%;border-radius:4px;background:#e5e7eb;"></div>
+                    <div style="height:6px;width:44%;border-radius:4px;background:#dbeafe;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="panel-title">液态苹果 · Apple macOS</div>
+                  <div class="panel-note" style="margin-top:4px;">macOS Sequoia 雾面毛玻璃、原生分段页签与纯白浮岛，轻盈通透。</div>
+                </div>
+              </button>
+
+              <button class="skin-card" data-set-skin="cecilia">
+                <div class="skin-mock sm-cecilia">
+                  <div style="width:24%;border-right:1px solid rgba(24,57,43,0.16);display:flex;flex-direction:column;gap:5px;padding:4px;">
+                    <div style="height:5px;width:70%;background:rgba(24,57,43,0.25);border-radius:2px;"></div>
+                    <div style="display:flex;align-items:center;gap:4px;"><span style="width:5px;height:5px;border-radius:50%;background:#d47886;"></span><span style="height:5px;flex:1;background:#18392b;border-radius:2px;"></span></div>
+                  </div>
+                  <div style="flex:1;padding:6px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="height:9px;width:56%;background:#18392b;border-radius:2px;"></div>
+                    <div style="height:3px;width:32%;background:#d47886;border-radius:99px;"></div>
+                    <div style="height:1px;width:100%;background:rgba(24,57,43,0.16);margin-top:auto;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="panel-title">塞西莉亚纸韵 · Editorial Paper</div>
+                  <div class="panel-note" style="margin-top:4px;">温暖棉纸肌理 + 深松墨绿衬线排版 + 胭脂粉点缀与双细线书签丝带。</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="subpanel" id="sub-set-paths">
+            <article class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">本机私有路径配置（仅保存于 config/local.yaml，不入库）</h3>
+              </div>
               <div class="field">
-                <label>三角洲 NAS 控制台地址（局域网 URL）</label>
+                <label>三角洲 NAS 控制台局域网地址</label>
                 <input class="input mono" id="cfg-nas-url" placeholder="http://192.168.x.x:18080" />
               </div>
               <div class="field">
@@ -404,22 +603,11 @@
                 <input class="input mono" id="cfg-petit-exe" />
               </div>
               <div class="field">
-                <label>绝区零 OneDragon 启动器路径（必须纯英文无空格）</label>
+                <label>绝区零 OneDragon 启动器路径（强制纯英文无空格）</label>
                 <input class="input mono" id="cfg-zzz-exe" />
               </div>
             </article>
           </div>
-
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-eyebrow">确定性调度器追踪</div>
-                <h2 class="card-title">本机运行日志</h2>
-              </div>
-              <button class="btn btn-secondary btn-sm" id="sched-refresh-logs">刷新日志</button>
-            </div>
-            <div class="log-box" id="sched-logs"></div>
-          </article>
         </section>
       </main>
     </div>
