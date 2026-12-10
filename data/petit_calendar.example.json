@@ -1,0 +1,44 @@
+{
+  "daily_sell_limit": 200,
+  "sold_today": 0,
+  "events": [
+    {
+      "id": "evt-daily-checkin",
+      "title": "每日 06:00 日切签到 & 星空街市交游",
+      "category": "weekly",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "completed": false,
+      "notes": "可交给 MaaPetit 在固定接管时段自动完成"
+    },
+    {
+      "id": "evt-market-check",
+      "title": "格连菜市 12:00 / 20:00 高价收购确认",
+      "category": "goal",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "completed": false,
+      "notes": "刷价后在下方录入本星与好友星球倍率，查看最优串门出货方案"
+    }
+  ],
+  "crops": [
+    {
+      "id": "crop-1",
+      "crop_name": "示例作物 · 草莓",
+      "base_price": 120,
+      "stock": 80,
+      "home_multiplier": 1.1,
+      "friend_multiplier": 1.8,
+      "in_season": true
+    },
+    {
+      "id": "crop-2",
+      "crop_name": "示例作物 · 番茄",
+      "base_price": 95,
+      "stock": 140,
+      "home_multiplier": 1.4,
+      "friend_multiplier": 1.2,
+      "in_season": true
+    }
+  ]
+}

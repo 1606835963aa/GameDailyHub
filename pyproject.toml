@@ -1,0 +1,24 @@
+[project]
+name = "game-daily-hub"
+version = "0.1.0"
+description = "多游戏自动化总控中心桌面端：整合开源自动化运行器、统一桌面仪表盘与 AI 养成/日程规划"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.8.0",
+    "PyYAML>=6.0.0",
+    "pywebview>=5.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = ["runners", "tmp", ".venv"]

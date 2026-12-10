@@ -14,6 +14,8 @@ external/
 !.env.example
 secrets/
 data/private/
+data/*.json
+!data/*.example.json
 config/local.yaml
 
 # Python / Node 运行环境与产物

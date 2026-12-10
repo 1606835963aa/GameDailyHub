@@ -1,0 +1,76 @@
+/*
+ * Game Daily Hub — Design Tokens (Refactoring UI Constraint System)
+ *
+ * Hierarchy & Action Ranking:
+ *   - Primary text:   --text-primary (#F1F5F9) for titles, KPI figures, active labels
+ *   - Secondary text: --text-secondary (#9AA7B8) for body copy, descriptions (>= 5.5:1 on surface)
+ *   - Tertiary text:  --text-muted (#7C8B9E) for metadata & section eyebrows (>= 4.5:1 on surface)
+ *   - Font weights:   400/500 (body/labels) and 600/700 (headings/KPIs)
+ *   - Primary Action: Strictly one solid --brand-primary button per view
+ *   - Spacing Scale:  4 / 8 / 12 / 16 / 20 / 24 / 32px (group gap 24px > item gap 12px)
+ */
+
+:root {
+  color-scheme: dark;
+  /* Surface elevation ramp (top light source) */
+  --bg-canvas: #0d1218;
+  --bg-sidebar: #111720;
+  --bg-surface: #161e29;
+  --bg-elevated: #1d2736;
+  --bg-inset: #0b1016;
+
+  /* Borders & subtle top highlights */
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.20);
+  --border-highlight: rgba(255, 255, 255, 0.08);
+
+  /* Text hierarchy (3 levels max) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #a1b0c4;
+  --text-muted: #7f90a6;
+
+  /* Brand ramp (Teal — avoids default indigo) */
+  --brand-primary: #14b8a6;
+  --brand-hover: #0d9488;
+  --brand-soft: rgba(20, 184, 166, 0.14);
+  --brand-text-on-solid: #042f2e;
+  --brand-text-soft: #5eead4;
+
+  /* Semantic accents */
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Typography */
+  --font-sans: "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "JetBrains Mono", monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radius & shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 0 var(--border-highlight) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 1px 0 var(--border-highlight) inset, 0 12px 32px rgba(0, 0, 0, 0.42);
+}

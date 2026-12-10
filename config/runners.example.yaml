@@ -19,16 +19,15 @@ runners:
 
   maa_petit:
     enabled: true
-    root_dir: "Z:/GameDailyHub/runners/MaaPetit"
-    exe_path: "Z:/GameDailyHub/runners/MaaPetit/MaaPetit.exe"
+    root_dir: "runners/MaaPetit"
+    exe_path: "runners/MaaPetit/MaaPetit.exe"
     web_url: "http://127.0.0.1:12701"
-    # 默认每日执行页签名称
     daily_instance: "日常领奖"
 
   zzz_onedragon:
     enabled: true
-    root_dir: "Z:/GameDailyHub/runners/ZenlessZoneZero-OneDragon"
-    launcher_path: "Z:/GameDailyHub/runners/ZenlessZoneZero-OneDragon/OneDragon-RuntimeLauncher.exe"
+    root_dir: "runners/ZenlessZoneZero-OneDragon"
+    launcher_path: "runners/ZenlessZoneZero-OneDragon/OneDragon-RuntimeLauncher.exe"
 
 notifications:
   # 可选：飞书 / 钉钉 / Bark / Server酱 Webhook URL

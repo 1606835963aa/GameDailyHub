@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "daily_time": "07:30",
+  "weekdays": [1, 2, 3, 4, 5, 6, 7],
+  "queue": ["zzz_onedragon", "maa_petit"],
+  "cooldown_seconds": 15,
+  "post_action": "none",
+  "last_triggered_date": ""
+}

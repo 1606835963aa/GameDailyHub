@@ -1,0 +1,53 @@
+{
+  "daily_stamina_budget": 240,
+  "characters": [
+    {
+      "id": "char-demo-miyabi",
+      "name": "示例角色 · 星见雅",
+      "element": "烈霜",
+      "role": "异常主 C",
+      "priority": 1,
+      "current_level": 50,
+      "target_level": 60,
+      "core_skill_current": "D",
+      "core_skill_target": "F",
+      "recommended_sets": "折枝剑歌 4 + 啄木鸟电音 2",
+      "stamina_focus": "优先补齐高阶异常认证章与冰结芯片，随后常驻定期清剿刷驱动盘",
+      "notes": "示例数据：可直接在桌面看板中修改为你当前要养的角色，或让 AI 联网查攻略后一键写入。",
+      "materials": [
+        {
+          "id": "mat-asc-1",
+          "name": "先行者认证章（进阶）",
+          "category": "ascension",
+          "owned": 18,
+          "required": 30,
+          "farm_stage": "实战模拟室 · 异常进阶"
+        },
+        {
+          "id": "mat-skill-1",
+          "name": "特化冰结芯片",
+          "category": "skill",
+          "owned": 24,
+          "required": 50,
+          "farm_stage": "实战模拟室 · 冰属性芯片"
+        },
+        {
+          "id": "mat-core-1",
+          "name": "高维数据 · 恶名狩猎材料",
+          "category": "core",
+          "owned": 4,
+          "required": 9,
+          "farm_stage": "恶名狩猎（每周 3 次免费）"
+        }
+      ],
+      "discs": [
+        { "slot": 1, "set_name": "折枝剑歌", "main_stat": "生命值", "effective_substats": 4, "status": "graduated" },
+        { "slot": 2, "set_name": "折枝剑歌", "main_stat": "攻击力", "effective_substats": 3, "status": "transition" },
+        { "slot": 3, "set_name": "折枝剑歌", "main_stat": "防御力", "effective_substats": 4, "status": "graduated" },
+        { "slot": 4, "set_name": "折枝剑歌", "main_stat": "暴击率", "effective_substats": 2, "status": "transition" },
+        { "slot": 5, "set_name": "啄木鸟电音", "main_stat": "冰属性伤害", "effective_substats": 1, "status": "empty" },
+        { "slot": 6, "set_name": "啄木鸟电音", "main_stat": "攻击力%", "effective_substats": 3, "status": "transition" }
+      ]
+    }
+  ]
+}
