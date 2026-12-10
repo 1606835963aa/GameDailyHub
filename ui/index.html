@@ -9,7 +9,44 @@
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-frame">
+    <!-- SEAMLESS CUSTOM FRAMELESS TITLEBAR (Zero white Windows bar!) -->
+    <header class="titlebar">
+      <div class="titlebar-brand pywebview-drag-region">
+        <img src="/assets/logo.png" alt="次元总控" />
+        <span>Dimension Daily Hub</span>
+      </div>
+      <div class="titlebar-main">
+        <div class="titlebar-drag pywebview-drag-region" id="titlebar-drag-zone">
+          <div class="crumb">
+            <span id="crumb-date">Thursday, December 10</span>
+            <span>/</span>
+            <strong id="crumb-page">总览索引</strong>
+          </div>
+        </div>
+        <div class="titlebar-right">
+          <span class="clock-pill mono" id="sb-clock">--:--:--</span>
+          <span class="badge b-ok" id="topbar-lock-badge"><span class="dot-live pulse"></span>PC 空闲</span>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-all" title="刷新全部状态">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>刷新</span>
+          </button>
+          <div class="win-ctrls" aria-label="窗口控制">
+            <button class="win-btn win-btn-min" id="win-min" title="最小化">
+              <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+            </button>
+            <button class="win-btn win-btn-max" id="win-max" title="最大化 / 还原">
+              <svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg>
+            </button>
+            <button class="win-btn win-btn-close" id="win-close" title="关闭窗口">
+              <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-shell">
     <!-- LEVEL-1 SIDEBAR: Strictly grouped, calm, zero box-clutter -->
     <aside class="sidebar">
       <div class="brand-head">
@@ -105,23 +142,6 @@
 
     <!-- MAIN WORKSPACE -->
     <div class="workspace">
-      <!-- Slim Quiet Utility Bar -->
-      <header class="utility-bar">
-        <div class="crumb">
-          <span id="crumb-date">Thursday, December 10</span>
-          <span>/</span>
-          <strong id="crumb-page">总览索引</strong>
-        </div>
-        <div class="utility-right">
-          <span class="clock-pill mono" id="sb-clock">--:--:--</span>
-          <span class="badge b-ok" id="topbar-lock-badge"><span class="dot-live pulse"></span>PC 空闲</span>
-          <button class="btn btn-ghost btn-sm" id="btn-refresh-all" title="刷新全部状态">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            <span>刷新</span>
-          </button>
-        </div>
-      </header>
-
       <main class="canvas-scroll">
         <!-- ================================================================
              PAGE 00: OVERVIEW INDEX
@@ -610,6 +630,7 @@
           </div>
         </section>
       </main>
+    </div>
     </div>
   </div>
 

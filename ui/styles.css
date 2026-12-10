@@ -73,15 +73,124 @@ input[type="checkbox"] {
 }
 
 /* ============================================================================
-   APP SHELL — CLEAN 2-COLUMN ARCHITECTURE
+   APP SHELL — SEAMLESS FRAMELESS TITLEBAR + 2-COLUMN ARCHITECTURE
    ============================================================================ */
-.app-shell {
+.app-frame {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 232px 1fr;
+  grid-template-rows: 40px 1fr;
   height: 100vh;
   width: 100vw;
+  overflow: hidden;
+  border: 1px solid var(--line-hairline);
+}
+
+.titlebar {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  height: 40px;
+  border-bottom: 1px solid var(--line-hairline);
+  background: var(--bg-topbar);
+  backdrop-filter: var(--blur-top);
+  -webkit-backdrop-filter: var(--blur-top);
+  flex-shrink: 0;
+}
+
+.titlebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--line-hairline);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.titlebar-brand img {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.titlebar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 28px;
+  min-width: 0;
+}
+
+.titlebar-drag {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.win-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-hairline);
+}
+
+.win-btn {
+  width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform 100ms ease;
+}
+
+.win-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.win-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.win-btn-close:hover {
+  background: #e5484d;
+  color: #ffffff;
+}
+
+.app-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
 }
 
 /* ============================================================================
@@ -284,22 +393,9 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 100vh;
+  min-height: 0;
+  height: 100%;
   overflow: hidden;
-}
-
-.utility-bar {
-  height: 48px;
-  padding: 0 32px;
-  border-bottom: 1px solid var(--line-hairline);
-  background: var(--bg-topbar);
-  backdrop-filter: var(--blur-top);
-  -webkit-backdrop-filter: var(--blur-top);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-shrink: 0;
 }
 
 .crumb {
@@ -1145,13 +1241,56 @@ tr:last-child td { border-bottom: none; }
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
+/* Apple macOS traffic-light style window buttons on right */
+[data-skin="apple"] .win-ctrls {
+  gap: 7px;
+  padding-left: 12px;
+}
+
+[data-skin="apple"] .win-btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+[data-skin="apple"] .win-btn svg {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  stroke-width: 2.2;
+  transition: opacity 140ms ease;
+}
+
+[data-skin="apple"] .win-ctrls:hover .win-btn svg {
+  opacity: 0.78;
+}
+
+[data-skin="apple"] .win-btn-min { background: #febc2e; color: #7a4b00; }
+[data-skin="apple"] .win-btn-max { background: #28c840; color: #0a5216; }
+[data-skin="apple"] .win-btn-close { background: #ff5f57; color: #7a0f0a; }
+[data-skin="apple"] .win-btn:hover { filter: brightness(0.95); }
+
 /* --- 塞西莉亚纸韵 (Cecilia Editorial Stationery) --- */
 [data-skin="cecilia"] ::selection { background: var(--cecilia-rose); color: #ffffff; }
 
 [data-skin="cecilia"] .sidebar,
-[data-skin="cecilia"] .utility-bar,
+[data-skin="cecilia"] .titlebar,
+[data-skin="cecilia"] .titlebar-brand,
 [data-skin="cecilia"] .panel {
   background-image: var(--grain-img);
+}
+
+[data-skin="cecilia"] .titlebar-brand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cecilia-ink);
+}
+
+[data-skin="cecilia"] .win-btn-close:hover {
+  background: var(--cecilia-rose);
+  color: #ffffff;
 }
 
 [data-skin="cecilia"] .brand-tag,

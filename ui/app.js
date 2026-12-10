@@ -807,6 +807,12 @@ async function savePathsOnly() {
 
 /* ==================== BINDINGS ==================== */
 function bindEvents() {
+  // Custom frameless window controls (via pywebview js_api)
+  $("#win-min")?.addEventListener("click", () => window.pywebview?.api?.minimize?.());
+  $("#win-max")?.addEventListener("click", () => window.pywebview?.api?.toggle_maximize?.());
+  $("#win-close")?.addEventListener("click", () => window.pywebview?.api?.close?.());
+  $("#titlebar-drag-zone")?.addEventListener("dblclick", () => window.pywebview?.api?.toggle_maximize?.());
+
   document.querySelectorAll(".nav-item[data-page]").forEach((btn) => {
     btn.onclick = () => switchPage(btn.dataset.page);
   });
