@@ -5,6 +5,7 @@ from __future__ import annotations
 import socket
 import threading
 import time
+from pathlib import Path
 
 import uvicorn
 import webview
@@ -59,8 +60,12 @@ def main() -> int:
         background_color="#0D1218",
     )
 
+    icon_path = Path(__file__).resolve().parent / "ui" / "app.ico"
     try:
-        webview.start(gui="edgechromium")
+        webview.start(
+            gui="edgechromium",
+            icon=str(icon_path) if icon_path.is_file() else None,
+        )
     finally:
         fastapi_app.state.scheduler.shutdown()
         server.should_exit = True
